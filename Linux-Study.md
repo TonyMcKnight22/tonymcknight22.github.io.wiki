@@ -1,5 +1,5 @@
 # 1 用户空间和内核空间
-![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/4G.Virtual.Address.Space.png)
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/A.Process.Virtual.Memory.png)
 
 ![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Linux.Components.Based.on.UserSpace.and.CoreSpace.png)
 
