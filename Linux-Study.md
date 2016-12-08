@@ -1,4 +1,9 @@
-# 1 进程上下文
+# 1 用户空间和内核空间
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/4G.Virtual.Address.Space.png)
+
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Linux.Components.Based.on.UserSpace.and.CoreSpace.png)
+
+# 2 进程上下文
 当一个程序执行了系统调用或者触发某个异常，此时就会陷入内核空间，内核此时代表进程执行，并处于进程上下文中。
 
 进程上下文, 就是进程运行时的环境。具体来说就是各个变量和数据，包括所有的寄存器变量、进程打开的文件、内存信息等。
@@ -26,7 +31,7 @@ Process Context
 
 -------------------------------------------
 
-# 2 中断上下文
+# 3 中断上下文
 硬件通过触发信号，导致内核调用中断处理程序，进入内核空间。这个过程中，硬件的一些变量和参数也要传递给内核，内核通过这些参数进行中断处``理。
 
 中断上下文, 可以看作就是硬件传递过来的这些参数和内核需要保存的一些其他环境（主要是当前被打断执行的进程环境）。
@@ -34,10 +39,17 @@ Process Context
 >摘录Linux注释的内容如下：
 Interrupt Context
 -------------------------------------------
-    **When executing an interrupt handler or bottom half, the kernel is in interrupt context.** Recall that process context is the mode of operation the kernel is in while it is executing on behalf of a process -- for example, executing a system call or running a kernel thread. In process context, the current macro points to the associated task. Furthermore, because a process is coupled to the kernel in process context(因为进程是以进程上文的形式连接到内核中的), **process context can sleep or otherwise invoke the scheduler.**
-    Interrupt context, on the other hand, is not associated with a process. The current macro is not relevant (although it points to the interrupted process). Without a backing process(由于没有进程的背景),**interrupt context cannot sleep **-- how would it ever reschedule?(否则怎么再对它重新调度?) **Therefore, you cannot call certain functions from interrupt context. If a function sleeps, you cannot use it from your interrupt handler -- this limits the functions that one can call from an interrupt handler.(这是对什么样的函数可以在中断处理程序中使用的限制)**
-    Interrupt context is time critical because the interrupt handler interrupts other code. Code should be quick and simple. Busy looping is discouraged. This is a very important point; **always keep in mind that your interrupt handler has interrupted other code (possibly even another interrupt handler on a different line!).** Because of this asynchronous nature, it is imperative(必须) that all interrupt handlers be as quick and as simple as possible. As much as possible, work should be pushed out from the interrupt handler and performed in a bottom half, which runs at a more convenient time.
-    The setup of an interrupt handler's stacks is a configuration option. Historically, interrupt handlers did not receive(拥有) their own stacks. Instead, they would share the stack of the process that they interrupted[1]. The kernel stack is two pages in size; typically, that is 8KB on 32-bit architectures and 16KB on 64-bit architectures. Because in this setup interrupt handlers share the stack, they must be exceptionally frugal(必须非常节省) with what data they allocate there. Of course, the kernel stack is limited to begin with, so all kernel code should be cautious. A process is always running. When nothing else is schedulable, the idle task runs. 
+>**When executing an interrupt handler or bottom half, the kernel is in interrupt context.** Recall that process context is the mode of operation the kernel is in while it is executing on behalf of a process -- for example, executing a system call or running a kernel thread. In process context, the current macro points to the associated task. Furthermore, because a process is coupled to the kernel in process context(因为进程是以进程上文的形式连接到内核中的), **process context can sleep or otherwise invoke the scheduler.**
+
+>Interrupt context, on the other hand, is not associated with a process. The current macro is not relevant (although it points to the interrupted process). Without a backing process(由于没有进程的背景),**interrupt context cannot sleep **-- how would it ever reschedule?(否则怎么再对它重新调度?) **Therefore, you cannot call certain functions from interrupt context. If a function sleeps, you cannot use it from your interrupt handler -- this limits the functions that one can call from an interrupt handler.(这是对什么样的函数可以在中断处理程序中使用的限制)**
+
+>Interrupt context is time critical because the interrupt handler interrupts other code. Code should be quick and simple. Busy looping is discouraged. This is a very important point; **always keep in mind that your interrupt handler has interrupted other code (possibly even another interrupt handler on a different line!).** Because of this asynchronous nature, it is imperative(必须) that all interrupt handlers be as quick and as simple as possible. As much as possible, work should be pushed out from the interrupt handler and performed in a bottom half, which runs at a more convenient time.
+
+>The setup of an interrupt handler's stacks is a configuration option. Historically, interrupt handlers did not receive(拥有) their own stacks. Instead, they would share the stack of the process that they interrupted[1]. The kernel stack is two pages in size; typically, that is 8KB on 32-bit architectures and 16KB on 64-bit architectures. Because in this setup interrupt handlers share the stack, they must be exceptionally frugal(必须非常节省) with what data they allocate there. Of course, the kernel stack is limited to begin with, so all kernel code should be cautious. 
+
+>A process is always running. When nothing else is schedulable, the idle task runs. 
+
+-------------------------------------------
 
 
 * 1.1
