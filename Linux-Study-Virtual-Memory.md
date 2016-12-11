@@ -15,3 +15,9 @@
 * 缓存的：当前缓存在物理存储器中的已经分配页。
 * 未缓存的：没有缓存在物理存储器中的已分配页。
 
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/How.a.VM.system.uses.main.memory.as.a.cache.png)
+
+# 4 页表 （Page Table）
+页表就是一个页表条目（Page Table Entry, PTE）的数组。虚拟地址空间中的每个页在页表中一个固定偏移量处都有一个PTE。每个PTE是由一个有效位（valid bit）和一个n位地址字段组成的。有效位表面该虚拟页当前是否被缓存在主存中。如果设置了有效位，那么地址字段就表示主存中相应的物理页的起始地址，这个物理页中缓存了该虚拟页。如果没有设置有效位，那么一个空地址表示这个虚拟页还未被分配。**否则，这个地址就指向虚拟页在磁盘上的起始位置**。
+
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Page.Table.png)
