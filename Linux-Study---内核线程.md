@@ -19,5 +19,5 @@
 如果内核线程绑定到特定的CPU，CPU的编号在斜线后给出。
 
 如下图所示, 我们可以看到系统中, 所有内核线程都用[]标识, 而且这些进程父进程id均是2, 而2号进程kthreadd的父进程是0号进程。
-![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Kernel.Thread.Command.png)
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Kernel.Thread.PS.Command.png)
 
