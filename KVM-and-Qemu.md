@@ -13,10 +13,15 @@ The qemu-kvm binary is now deprecated and all of the codes in that are now merge
 # 2 KVM
 KVM exposes a device file called /dev/kvm to applications to make use of the ioctls() provided. QEMU(qemu-kvm) makes use of this device file to talk with KVM and to create, initialize, and manage the kernel mode context of virtual machines.
 Previously, we mentioned that the QEMU-KVM user space hosts the virtual machine's physical address space within the user mode address space of QEMU-KVM, which includes memory-mapped I/O. KVM helps to achieve that. There are more things achieved with the help of KVM. Below are some of those.
+
 • Emulation of certain I/O devices, for example (via "mmio") the per-CPU local APIC and the system-wide IOAPIC.
+
 • Emulation of certain "privileged" (R/W of system registers CR0, CR3 and CR4) instructions.
+
 • The facilitation to run guest code via VMENTRY and handling of "intercepted events" at VMEXIT.
+
 • "Injection" of events such as virtual interrupts and page faults into the flow of execution of the virtual machine and so on are also achieved with the help of KVM.
+
 KVM is a virtualization feature in the Linux kernel that lets a program such as QEMU safely execute guest code directly on the host CPU. This is only possible when the target architecture is supported by the host CPU.
 
 The KVM or kernel-based virtual machine is not a full hypervisor; however, with the help of QEMU and emulators (a slightly modified QEMU for I/O device emulation and BIOS), it can become one. KVM needs hardware virtualization capable processors to operate. Using these capabilities, KVM turns the standard Linux kernel into a hypervisor.
