@@ -35,3 +35,5 @@ KVM loads the kvm-intel.ko (if the vmx flag is present) or kvm-amd.ko (if the sv
 
 In any mode (either as a virtualizer or emulator), QEMU DOES NOT ONLY emulate the processor, it also emulates different peripherals, such as disks, networks, VGA, PCI, serial and parallel ports, USB, and so on. Apart from this I/O device emulation, when working with KVM, QEMU-KVM creates and initializes virtual machines. It also initializes different posix threads for each virtual CPU (refer to the following figure) of a guest. Also, it provides a framework to emulate the virtual machine's physical address space within the user mode address space of QEMU-KVM:
 
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Qemu.as.a.Virtualizer.png)
+
