@@ -48,3 +48,5 @@ QEMU-KVM is a multithreaded, event-driven (with a big lock) application. The imp
 • Worker threads for virtual disk I/O backend
 
 • One thread for each virtual CPU
+
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/KVM.Guest.png)
