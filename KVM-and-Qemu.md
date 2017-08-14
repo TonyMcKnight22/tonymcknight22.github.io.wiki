@@ -37,3 +37,14 @@ In any mode (either as a virtualizer or emulator), QEMU DOES NOT ONLY emulate th
 
 ![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Qemu.as.a.Virtualizer.png)
 
+To execute the guest code in the physical CPU, QEMU makes use of posix threads. That said, the guest virtual CPUs are executed in the host kernel as posix threads. This itself brings lots of advantages, as these are just some processes for the host kernel in a high-level view. From another angle, the user space part of the KVM hypervisor is provided by QEMU. QEMU runs the guest code via the KVM kernel module. When working with KVM, QEMU also does I/O emulation, I/O device setup, live migration, and so on.
+
+QEMU opens the device file (/dev/kvm) exposed by the KVM kernel module and executes ioctls() on it. To conclude, KVM makes use of QEMU to become a complete hypervisor, and KVM is an accelerator or enabler of the hardware virtualization extensions (VMX or SVM) provided by the processor to be tightly coupled with the CPU architecture. Indirectly, this conveys that virtual systems also have to use the same architecture to make use of hardware virtualization extensions/capabilities.
+
+QEMU-KVM is a multithreaded, event-driven (with a big lock) application. The important threads are:
+
+• Main thread
+
+• Worker threads for virtual disk I/O backend
+
+• One thread for each virtual CPU
