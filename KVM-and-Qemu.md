@@ -2,6 +2,7 @@
 KVM (Kernel Virtual Machine) is a Linux kernel module that allows a user space program to utilize the hardware virtualization features of various processors. Today, it supports recent Intel and AMD processors (x86 and x86_64), PPC 440, PPC 970, S/390, ARM (Cortex A15, AArch64), and MIPS32 processors.
 
 QEMU can make use of KVM when running a target architecture that is the same as the host architecture. For instance, when running qemu-system-x86 on an x86 compatible processor, you can take advantage of the KVM acceleration - giving you benefit for your host and your guest system.
+
 To use KVM pass --enable-kvm to QEMU.
 
 The KVM project used to maintain a fork of QEMU called qemu-kvm. All feature differences have been merged into QEMU upstream and the development of the fork suspended.
@@ -50,3 +51,14 @@ QEMU-KVM is a multithreaded, event-driven (with a big lock) application. The imp
 • One thread for each virtual CPU
 
 ![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/KVM.Guest.png)
+
+# 4 Libvirt
+The goal of the libvirt library is to provide a common and stable layer to manage VMs running on a hypervisor. In short, as a management layer it is responsible for providing the API that does management tasks such as virtual machine provision, creation, modification, monitoring, control, migration, and so on.
+
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Libvirt.Overview.png)
+
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/Libvirt.with.Remote.Connection.png)
+
+Libvirt spawns the QEMU-KVM process and QEMU talks to the KVM kernel modules. In short, QEMU talks to the KVM via different ioctl() to the/dev/kvm device file exposed by the KVM kernel module. To create a VM (for example: virsh create), all libvirt does is to spawn a QEMU process, which in turns creates the virtual machine. Please note that a separate QEMU-KVM process is launched for each virtual machine by libvirtd. The properties of virtual machines (the number of CPUs, memory size, and I/O device configuration) are defined in separate XML files, which are located in the /etc/libvirt/qemu directory. libvirtd uses the details from these XML files to derive the argument list that is passed to the QEMU-KVM process. The libvirt clients issue requests via the AF_UNIX socket /var/run/libvirt/libvirt-sock on which libvirtd is listening.
+
+![](https://github.com/TonyMcKnight22/tonymcknight22.github.io/blob/master/wikiimages/The.Connection.of.Libvirt.Qemu-KVM.and.KVM.png)
