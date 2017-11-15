@@ -21,8 +21,8 @@ https://stackoverflow.com/questions/7412548/error-gnu-stubs-32-h-no-such-file-or
 
 This error message shows up on the 64 bit systems where GCC/UPC multilib feature is enabled, and it indicates that 32 bit version of libc is not installed. There are two ways to correct this problem:
 
-    Install 32 bit version of glibc (e.g. glibc-devel.i686 on Fedora, CentOS, ..)
-    Disable 'multilib' build by supplying "--disable-multilib" switch on the compiler configuration command
+    a. Install 32 bit version of glibc (e.g. glibc-devel.i686 on Fedora, CentOS, ..)
+    b. Disable 'multilib' build by supplying "--disable-multilib" switch on the compiler configuration command
 
 也就是说，在64位系统中GCC/UPC multilib feature可用，但是却没有安装32位的glibc，就会报错（尼玛，为毛要32位的库。。。？）所以解决办法有两个，一个是关闭multilib，一个是安装32位的glibc。
 
