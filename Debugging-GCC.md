@@ -4,6 +4,8 @@ https://gcc.gnu.org/install/
 
 http://blog.csdn.net/aquester/article/details/48048081
 
+https://jingyan.baidu.com/article/154b4631aa38bb28ca8f41fb.html
+
 
 Issues:
 
@@ -56,6 +58,19 @@ http://blog.csdn.net/tianshi0007/article/details/52981360?locationNum=9&fps=1
     ./configure
     make && make install 
 
+你以为这三个库自动下载了、自动make install了就没事了吗？错！
+
+很多人在编译gcc的时候出现各种奇奇怪怪的错误就是这步没有做好。
+
+它们还不在.so文件的搜索路径里面，需要加进去，最后切记切记一定要执行一下ldconfig。
+
+大致做法为：
+
+1，找到你的共享库文件被install到哪个目录了（updatedb+locate命令）。
+
+2，如果你的库不是直接放在/lib或/usr/lib下，需要修改/etc/ld.so.conf文件，加入你的共享库的路径
+
+3，如果在2中添加了共享库路径，切记要执行一下ldconfig，更新响应cache文件让系统能找到你的共享库。
 
 First, we highly recommend that GCC be built into a separate directory from the sources which does not reside within the source tree. This is how we generally build GCC; building where srcdir == gcc-build should still work, but doesn’t get extensive testing; building where gcc-build is a subdirectory of srcdir is unsupported. 
 
